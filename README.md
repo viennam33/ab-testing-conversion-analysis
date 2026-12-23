@@ -1,97 +1,70 @@
 # A/B Testing: Conversion Rate Analysis & Experiment Validation
 
-## The Decision
+## 1. Business Objective
 
-**Should the business launch Group B to increase conversions and improve customer acquisition?**
+Evaluate whether a new variant (Group B) improves conversion rates compared with the existing version (Group A) and determine whether the results justify a rollout.
 
-An A/B test compared two versions, **Group A (Control)** and **Group B (Treatment)**, to determine whether the new version improved conversion rates.
+## 2. Executive Summary
 
-Group B achieved a higher conversion rate of **10.20%**, compared with **9.10%** for Group A, representing approximately **12% more conversions for the same number of visitors**.
+Analysis of **114,933 users** revealed that Group B achieved a **12.14% relative conversion lift**. However, a statistically significant Sample Ratio Mismatch (SRM) raised concerns about experiment validity.
 
-However, the experiment also showed a statistically significant **Sample Ratio Mismatch (SRM)**, raising concerns about whether users were assigned to the two groups as expected.
+**Decision:** Investigate the allocation imbalance before launching Group B. If the improvement is confirmed through a valid experiment, proceed with a controlled rollout.
 
-**Recommendation:** Do not launch Group B yet. Although it shows a statistically significant improvement in conversions, the SRM warning must be investigated before the results can be trusted.
+## 3. Key Findings
 
-## What the Business Needs to Know
+### 3.1. Group B demonstrates conversion growth potential
 
-| Metric | Result |
-|---|---|
-| Total Users | 114,933 |
-| Group A Conversion Rate | 9.10% |
-| Group B Conversion Rate | 10.20% |
-| Absolute Improvement | +1.10 percentage points |
-| Relative Lift | +12.14% |
-| Statistical Significance | p-value = 2.293e-10 |
-
-**Key Findings:**
-
-- **Group B outperformed Group A**, generating approximately 12% more conversions for the same number of visitors.
-- The difference is **statistically significant**, with a 95% confidence interval indicating an improvement of **0.76 to 1.45 percentage points**.
-- Group B generally maintained higher daily conversion rates throughout the experiment.
-- The SRM test detected an unexpected difference in group allocation (**50.97% Group A vs. 49.03% Group B**), which should be investigated before making a launch decision.
-
-![Sampling Distributions of Conversion Rates by Group](images/conversion_distribution_ab.png)
-
-The sampling distributions use a normal approximation to the binomial model, centered on each group's observed conversion rate. Group B's distribution is shifted to the right (10.20% versus 9.10%), illustrating the higher estimated conversion rate while accounting for different group sizes. The curves illustrate sampling variability under the model; the SRM warning still needs to be investigated before relying on the results.
-
-## Recommended Actions
-
-### 1. Investigate the Sample Ratio Mismatch (SRM) before launching
-
-The experiment was expected to allocate users equally between Groups A and B. However, the SRM test returned a p-value of **4.498e-11**, indicating a statistically significant deviation from the expected 50/50 split.
-
-This could indicate problems with user assignment, data collection, or experiment execution.
-
-**Recommended action:** Review the randomization process, user eligibility rules, and tracking systems to identify the cause of the mismatch. If the issue could bias the results, correct it and rerun the experiment before making a launch decision.
-
-**Measure success:** Confirm that the experiment passes SRM checks and produces reliable conversion data.
-
-### 2. Evaluate Group B's potential impact on customer acquisition
-
-Group B achieved a **10.20% conversion rate**, compared with **9.10%** for Group A.
-
-This represents a **1.10 percentage-point improvement**, or approximately **12% more conversions** for the same number of visitors.
-
-The statistical test suggests that this difference is unlikely to be explained by random variation alone, assuming the experiment is valid.
-
-**Recommended action:** If the SRM issue is resolved and the results remain reliable, consider a controlled rollout of Group B to evaluate whether the improvement continues under normal business conditions.
-
-**Measure success:** Monitor conversion rates, incremental conversions, and customer acquisition performance after rollout.
+| Metric | Group A | Group B |
+|---|---:|---:|
+| Users | 58,583 | 56,350 |
+| Conversions | 5,329 | 5,748 |
+| Conversion Rate | 9.10% | 10.20% |
 
 ![Overall Conversion Rate by Group](images/conversion_rate_comparison.png)
 
-### 3. Evaluate business performance beyond conversion rates
+- **Relative lift:** +12.14%
+- **Absolute improvement:** +1.10 percentage points
+- **95% confidence interval:** +0.76 to +1.45 percentage points
+- **p-value:** 2.293e-10
 
-A higher conversion rate does not automatically guarantee higher revenue or profitability.
+If replicated in a valid experiment, the observed improvement translates into approximately **11 additional conversions per 1,000 visitors**, presenting a meaningful opportunity to improve customer acquisition.
 
-For example, Group B might generate more conversions while also increasing refunds or attracting customers who spend less.
-
-**Recommended action:** Compare revenue per customer, average order value, refund rates, and profitability between the two groups before expanding Group B.
-
-**Measure success:** Confirm that higher conversions translate into improved revenue and profitability without negatively affecting other important business metrics.
-
-### 4. Review conversion performance across weekdays and weekends
+### 3.2. Group B outperforms Group A on most observed dates
 
 ![Daily Conversion Rate by Experiment Group](images/daily_conversion_rate_trend.png)
 
-Group B generally achieved higher daily conversion rates, although performance fluctuated throughout the experiment.
+Group B generally maintained higher daily conversion rates, suggesting that its observed advantage was not driven by a single day's performance. Further analysis should verify consistency across weekdays, weekends, and traffic segments, including investigating the gap in observed dates.
 
-These fluctuations make it important to consider whether user behavior differs between weekdays and weekends.
+### 3.3. Experiment integrity remains a launch risk
 
-**Recommended action:** Compare weekday and weekend conversion rates and confirm that the experiment covers a representative mix of user activity.
+The observed user allocation differed significantly from the expected 50/50 split.
 
-**Measure success:** Verify that Group B's improvement remains reasonably consistent across time periods and is not driven primarily by a particular day or unusual traffic pattern.
+| Group | Expected Allocation | Actual Allocation |
+|---|---:|---:|
+| A | 50% | 50.97% |
+| B | 50% | 49.03% |
 
-## How I Built It
+**SRM p-value:** 4.498e-11
 
-**Tools:** Python, Pandas, NumPy, SciPy, Statsmodels, Matplotlib, Seaborn, Google Colab
+Although Group B demonstrated a statistically significant conversion advantage under the test's assumptions, potential assignment or tracking issues prevent a confident causal conclusion.
 
-- **Data preparation:** Loaded and examined 114,933 user-level records, checking for missing values, duplicate users, valid group assignments, and conversion indicators.
-- **Experiment validation:** Used a chi-square goodness-of-fit test to detect Sample Ratio Mismatch against the expected 50/50 allocation.
-- **Exploratory analysis:** Calculated user counts, total conversions, conversion rates, and daily conversion trends for both groups.
-- **Statistical testing:** Applied a two-proportion z-test using `proportions_ztest()` to determine whether the conversion-rate difference was statistically significant.
-- **Effect estimation:** Calculated absolute improvement, relative lift, and a 95% confidence interval using `confint_proportions_2indep()`.
-- **Data visualization:** Created a labeled conversion-rate bar chart, sampling distribution curves, and a daily conversion-rate line chart to communicate the results.
-- **Business recommendations:** Translated statistical findings into actionable recommendations while considering experiment validity and potential business risks.
+## 4. Business Recommendations
 
-Data Source: Obtained from [DataCamp's DataLab](https://www.datacamp.com/datalab/templates/recipe-python-analyze-ab-test-results?utm_source=chatgpt.com).
+| Priority | Recommended Action | Business Value |
+|---|---|---|
+| 1 | Investigate randomization, tracking, and user eligibility | Ensure reliable experiment results |
+| 2 | Resolve the SRM and validate the observed lift | Reduce the risk of an incorrect launch decision |
+| 3 | Introduce a controlled rollout if results are confirmed | Capture incremental conversions while managing risk |
+| 4 | Monitor revenue per customer, order value, and refund rates | Ensure conversion growth translates into business value |
+
+## 5. Analytical Approach
+
+- **Data Quality:** Validated user uniqueness, missing values, group assignments, and conversion indicators.
+- **Experiment Validation:** Chi-square goodness-of-fit test for Sample Ratio Mismatch.
+- **Statistical Inference:** Two-proportion z-test, relative lift, and 95% confidence interval.
+- **Exploratory Analysis:** Conversion performance and daily trends.
+- **Decision Support:** Translated statistical findings into actionable, risk-aware business recommendations.
+
+**Tools:** Python, Pandas, NumPy, SciPy, Statsmodels, Matplotlib, Seaborn, Google Colab.
+
+**Resources:** [Full Analysis Notebook](ab_testing_conversion_analysis.ipynb) · [Data Source](https://www.datacamp.com/datalab/templates/recipe-python-analyze-ab-test-results)
