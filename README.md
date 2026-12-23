@@ -24,7 +24,7 @@ Analysis of **114,933 users** revealed that Group B achieved a **12.14% relative
 
 - **Relative lift:** +12.14%
 - **Absolute improvement:** +1.10 percentage points
-- **95% confidence interval:** +0.76 to +1.45 percentage points
+- **95% confidence interval:** +0.76 to +1.45 percentage points (the entire confidence interval is above zero)
 - **p-value:** 2.293e-10
 
 If replicated in a valid experiment, the observed improvement translates into approximately **11 additional conversions per 1,000 visitors**, presenting a meaningful opportunity to improve customer acquisition.
