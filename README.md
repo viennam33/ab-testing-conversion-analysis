@@ -30,10 +30,9 @@ However, the experiment also showed a statistically significant **Sample Ratio M
 - Group B generally maintained higher daily conversion rates throughout the experiment.
 - The SRM test detected an unexpected difference in group allocation (**50.97% Group A vs. 49.03% Group B**), which should be investigated before making a launch decision.
 
-![Distribution of Expected Conversions: Group A vs. Group B](images/conversion_distribution_ab.png)
+![Sampling Distributions of Conversion Rates by Group](images/conversion_distribution_ab.png)
 
-The binomial distributions illustrate the expected number of conversions for each group based on their observed conversion rates.  
-Group B's distribution is shifted to the right, indicating higher expected conversions. 
+The sampling distributions use a normal approximation to the binomial model, centered on each group's observed conversion rate. Group B's distribution is shifted to the right (10.20% versus 9.10%), illustrating the higher estimated conversion rate while accounting for different group sizes. The curves illustrate sampling variability under the model; the SRM warning still needs to be investigated before relying on the results.
 
 ## Recommended Actions
 
@@ -85,14 +84,14 @@ These fluctuations make it important to consider whether user behavior differs b
 
 ## How I Built It
 
-**Tools:** Python, Pandas, SciPy, Statsmodels, Matplotlib, Seaborn, Google Colab
+**Tools:** Python, Pandas, NumPy, SciPy, Statsmodels, Matplotlib, Seaborn, Google Colab
 
 - **Data preparation:** Loaded and examined 114,933 user-level records, checking for missing values, duplicate users, valid group assignments, and conversion indicators.
 - **Experiment validation:** Used a chi-square goodness-of-fit test to detect Sample Ratio Mismatch against the expected 50/50 allocation.
 - **Exploratory analysis:** Calculated user counts, total conversions, conversion rates, and daily conversion trends for both groups.
 - **Statistical testing:** Applied a two-proportion z-test using `proportions_ztest()` to determine whether the conversion-rate difference was statistically significant.
 - **Effect estimation:** Calculated absolute improvement, relative lift, and a 95% confidence interval using `confint_proportions_2indep()`.
-- **Data visualization:** Created bar charts and a daily conversion-rate line chart to communicate the results.
+- **Data visualization:** Created a labeled conversion-rate bar chart, sampling distribution curves, and a daily conversion-rate line chart to communicate the results.
 - **Business recommendations:** Translated statistical findings into actionable recommendations while considering experiment validity and potential business risks.
 
 Data Source: Obtained from [DataCamp's DataLab](https://www.datacamp.com/datalab/templates/recipe-python-analyze-ab-test-results?utm_source=chatgpt.com).
