@@ -57,6 +57,8 @@ Although Group B demonstrated a statistically significant conversion advantage u
 | 3 | Introduce a controlled rollout if results are confirmed | Capture incremental conversions while managing risk |
 | 4 | Monitor revenue per customer, order value, and refund rates | Ensure conversion growth translates into business value |
 
+For a valid follow-up experiment, define the primary metric, sample size, allocation checks, and stopping rule in advance. Inspect assignment and exposure logs, investigate the date gap, and treat unplanned segment-level comparisons as exploratory. Evaluate conversion lift and business guardrails only after experiment integrity is established.
+
 ## 5. Analytical Approach
 
 - **Data Quality:** Validated user uniqueness, missing values, group assignments, and conversion indicators.
